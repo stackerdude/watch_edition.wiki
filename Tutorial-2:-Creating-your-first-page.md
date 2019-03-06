@@ -14,7 +14,7 @@ The principles of Test Driven Development are straightforward:
 
 ### Write failing test
 
-Open `client/spec/pages/homePage.spec.js`
+Open `client/spec/pages/homePage/homePage.spec.js`
 
 Add the following test above the test for `#rightButtonEvent`:
 ```javascript
@@ -39,7 +39,7 @@ Run the tests with `./go test:dev`. This will continually run the tests as you m
 This test should fail with an output similar to the following:
 ```bash
 
-FAIL  client/spec/pages/homePage.spec.js
+FAIL  client/spec/pages/homePage/homePage.spec.js
   ● HomePage › #faceButtonEvent › goes to demo page
 
     expect(spy).toHaveBeenCalledWith(expected)
@@ -48,7 +48,7 @@ FAIL  client/spec/pages/homePage.spec.js
       ["demo"]
     But it was not called.
 
-      at Object.<anonymous> (client/spec/pages/homePage.spec.js:58:29)
+      at Object.<anonymous> (client/spec/pages/homePage/homePage.spec.js:58:29)
           at new Promise (<anonymous>)
           at <anonymous>
       at process._tickCallback (internal/process/next_tick.js:160:7)
@@ -74,11 +74,11 @@ This gives the face button from the home page some logic and will make our test 
 
 We want our Demo page to contain the text "This is a demo", so we're going to start by writing a test for that.
 
-In the `client/spec/pages` folder, create a new file called `demoPage.spec.js`.
+In the `client/spec/pages` folder, create a new folder `demoPage`. This is where all the files related to the demo page will exist. Create a new file called `demoPage.spec.js`.
 
 Add the following test.
 ```javascript
-const DemoPage = require('../../src/js/pages/demoPage');
+const DemoPage = require('../../src/js/pages/demoPage/demoPage');
 
 describe('The Demo Page', () => {
   let watchFace;
@@ -99,12 +99,12 @@ Check your test runner. If it is not running, you can start it by executing `./g
 
 We expect our new test to fail along lines something like this:
 ```bash
- FAIL  client/spec/pages/demoPage.spec.js
+ FAIL  client/spec/pages/demoPage/demoPage.spec.js
   ● Test suite failed to run
 
-    Cannot find module '../../src/js/pages/demoPage' from 'demoPage.spec.js'
+    Cannot find module '../../src/js/pages/demoPage/demoPage' from 'demoPage.spec.js'
 
-    > 1 | const DemoPage = require('../../src/js/pages/demoPage');
+    > 1 | const DemoPage = require('../../src/js/pages/demoPage/demoPage');
       2 | 
       3 | let page;
       4 | 
@@ -115,7 +115,7 @@ Almost every page starts the same way.
 ### ...now make the test pass
 #### create the javascript file
 
-First create a new file called `demoPage.js` inside `client/src/js/pages`
+First create a new file called `demoPage.js` inside `client/src/js/pages/demoPage`
 
 The new page will be extending the basePage.js so we will need to require that at the top, and then use extend it in the class declaration.
 
@@ -124,7 +124,7 @@ The new page will be extending the basePage.js so we will need to require that a
 const BasePage = require('watch-framework').BasePage;
 
 class DemoPage extends BasePage {
-  template = require('../../templates/demoPage.hbs');
+  template = require('./demoPage.hbs');
 }
 
 module.exports = DemoPage;
@@ -135,7 +135,7 @@ module.exports = DemoPage;
 
 All of our pages require a template property that contains the imported handlebars file which holds html content. The content of the template file can be returned by calling the template method. 
 
-We will create the handlebars file we are importing in the demoPage.js. Create a new file called `demoPage.hbs` inside `client/src/templates` and add this line:
+We will create the handlebars file we are importing in the demoPage.js. Create a new file called `demoPage.hbs` inside `client/src/pages/demoPage` and add this line:
 
 ```html
 <p>This is a demo</p>
@@ -151,7 +151,7 @@ So we have our new page demoPage.js and we have our faceButtonEvent() in homePag
 
 #### Write a test first!
 
-open up `watch_edition/client/spec/routes.spec.js`
+open up `watch_edition/client/pages/routes.spec.js`
 
 and add the following
 
@@ -172,11 +172,11 @@ Run the test...
 
 then go to `routes.js` and add this!
 ```javascript
-const HomePage = require('./pages/homePage');
-const ContactsPage = require('./pages/ContactsPage');
-const TeamPage = require('./pages/teamPage');
-const FourOhFour = require('./pages/404Page');
-const DemoPage = require('./pages/demoPage');
+const HomePage = require('./pages/homePage/homePage');
+const ContactsPage = require('./pages/contactsPage/contactsPage');
+const TeamPage = require('./pages/teamPage/teamPage');
+const FourOhFour = require('./pages/404Page/404Page');
+const DemoPage = require('./pages/demoPage/demoPage');
 
 module.exports = {
  '/': HomePage,
