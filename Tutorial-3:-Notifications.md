@@ -19,13 +19,13 @@ Here are the principles again for your reference:
 ### Write a failing test
 We want our Demo notification to say "This is a Demo Notification: [message]" where [message] is our custom message sent through the form. 
 
-Create the file `client/spec/notifications/DemoNotification.spec.js`
+Create the file `client/js/notifications/DemoNotification/DemoNotification.spec.js`
 
 Let's add a test to check for the phrase "This is a Demo Notification:"
 
 ```javascript
 
-const DemoNotification = require("../../src/js/notifications/DemoNotification");
+const DemoNotification = require("./DemoNotification");
 
 describe("DemoNotification", () => {
     describe("#render", () => {
@@ -43,19 +43,19 @@ The test should fail with an output that looks something like this:
 
 ```bash
 
-FAIL  client/spec/notifications/DemoNotification.spec.js
+FAIL  client/js/notifications/DemoNotification/DemoNotification.spec.js
   ● Test suite failed to run
 
-    Cannot find module '../../src/js/notifications/DemoNotification' from 'DemoNotification.spec.js'
+    Cannot find module '../../src/js/notifications/DemoNotification/DemoNotification' from 'DemoNotification.spec.js'
 
-    > 1 | const DemoNotification = require("../../src/js/notifications/DemoNotification");
+    > 1 | const DemoNotification = require("./DemoNotification");
         |                          ^
       2 | 
       3 | describe("DemoNotification", () => {
       4 |     describe("#render", () => {
 
       at Resolver.resolveModule (node_modules/jest-resolve/build/index.js:221:17)
-      at Object.<anonymous> (client/spec/notifications/DemoNotification.spec.js:1:26)
+      at Object.<anonymous> (client/notifications/DemoNotification/DemoNotification.spec.js:1:26)
 
 ```
 
@@ -65,7 +65,7 @@ FAIL  client/spec/notifications/DemoNotification.spec.js
 We need to define our Demo Notification now to make this test pass 😤
 All notifications will extend our Base Notification which is essentially a page (a type of page).
 
-Create the file `client/src/notifications/DemoNotification.js`
+Create the file `client/src/notifications/DemoNotification/DemoNotification.js`
 
 ```javascript
 
@@ -73,7 +73,7 @@ const BaseNotification = require("watch-framework").BaseNotification;
 const NotificationHub = require("watch-framework").NotificationHub;
 
 module.exports = class DemoNotification extends BaseNotification {
-  template = require("../../templates/DemoNotification.hbs");
+  template = require("./DemoNotification.hbs");
 };
 
 ```
@@ -81,7 +81,7 @@ module.exports = class DemoNotification extends BaseNotification {
 #### create the content
 Like our pages, we use handlebars to hold our html content in a template property. We call the template method to return its contents aka our demo notification message.
 
-Create a new file `client/src/templates/DemoNotification.hbs` and add our notification like so:
+Create a new file `client/src/notifications/DemoNotification/DemoNotification.hbs` and add our notification like so:
 
 ```html
 This is a Demo Notification:
@@ -93,7 +93,7 @@ This is a Demo Notification:
 Like every other page we need to export it to be used in other files. In this case we can append `module.exports = DemoNotification` or export it straight when declaring the class as we did in our javascript file `module.exports = class DemoNotification extends BaseNotification`
 
 ```javascript
-const DemoNotification = require('./notifications/DemoNotification');
+const DemoNotification = require('./DemoNotification');
 ```
 
 ### Link the Notification
@@ -103,8 +103,8 @@ We're almost there !! All we have to do is link it to be displayed in the dropdo
 In `notifications.js` we import our new notification and add it to the list. You should have something like this:
 ```javascript
 
-const AlertNotification = require('./notifications/AlertNotification');
-const DemoNotification = require('./notifications/DemoNotification');
+const AlertNotification = require('./notifications/AlertNotification/AlertNotification');
+const DemoNotification = require('./notifications/DemoNotification/DemoNotification');
 
 const notifications = [
   {
@@ -152,7 +152,7 @@ In DemoNotification.spec.js add this test:
 It should fail. as usual. 
 The output should look something like this:
 ```bash
- FAIL  client/spec/notifications/DemoNotification.spec.js
+ FAIL  client/src/js/notifications/DemoNotification/DemoNotification.spec.js
   DemoNotification
     #render
       ✓ should render my page correctly (115ms)
@@ -174,10 +174,10 @@ The output should look something like this:
       18 |     });
       19 | });
 
-      at Object.<anonymous> (client/spec/notifications/DemoNotification.spec.js:16:74)
+      at Object.<anonymous> (client/src/js/notifications/DemoNotification/DemoNotification.spec.js:16:74)
 ```
 ### Adding Button Functionality
-In `DemoNotification.js` add the following into the class under the line `template = require("../../templates/DemoNotification.hbs");`
+In `DemoNotification.js` add the following into the class under the line `template = require("./DemoNotification.hbs");`
 
 ```javascript
   rightButtonEvent() {
