@@ -18,7 +18,7 @@ When the user clicks one of the buttons, top, bottom, left, right, or face the c
   faceButtonEvent() {
   }
 ```
-for example the leftButtonEvent() is overridden on the client/src/js/pages/ContactsPage/index.js
+for example the leftButtonEvent() is overridden on the client/src/js/pages/contactsPage/contactsPage.js
 ```javascript
   leftButtonEvent() {
     this.navigate('/');
