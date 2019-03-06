@@ -8,7 +8,7 @@ Let's add an existing sound to one of the buttons on the watch.
 
 2. AudioHub has one function called `playSound()` which takes two parameters. The first parameter takes the file path for the sound you want to use (In our case, it is `./client/src/sounds`.) The second parameter is optional and controls the volume and if left blank, the volume will default to 100%.
 
-3. Navigate to `./client/src/js/pages/homePage.js`. In the `leftButtonEvent()` function, add the line `AudioHub.playSound("./client/src/sounds/plop.mp3")`.
+3. Navigate to `./client/src/js/pages/homePage/homePage.js`. In the `leftButtonEvent()` function, add the line `AudioHub.playSound("./client/src/sounds/plop.mp3")`.
 
 4. Now when you press the left button from the homepage, it should play a 'plop' sound!
 
