@@ -10,10 +10,14 @@
         StorageHub.setData('myData', [1, 2, 3])
         StorageHub.setData('myData', { property: [1, 2, 3] })
     ```
+3. You can also load data from a json file:
+    ```
+        const addressData = require('./data/address.json');
+        StorageHub.setData('address', addressData);
+    ```
+4. You can setData in any page or event.
 
-3. You can setData in any page or event.
-
-4. Access the data in a page of your choice. There is an example in `homePage.js` and `contactsPage.js` already.
+5. Access the data in a page of your choice. There is an example in `homePage.js` and `contactsPage.js` already.
     ```
         const StorageHub = require('watch-framework').StorageHub;
 
@@ -22,7 +26,7 @@
         StorageHub.getData('myData')
     ```
 
-5. To debug the StorageHub, you can do the following:
+6. To debug the StorageHub, you can do the following:
 
     ```
         StorageHub.setDebug(true)
