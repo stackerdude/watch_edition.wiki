@@ -26,7 +26,7 @@ Everyone on the team should complete this exercise as soon as they have access t
 ```./go pre-commit``` (OS X)  
 ```npm -s run test``` (Windows)   
 This will run the pre-commit checks - something should fail.
-6. Fix the failing test by adding your name and your pairs name to the team page in ```client/src/pages/teamPage.hbs```
+6. Fix the failing test by adding your name and your pairs name to the team page in ```client/src/pages/teamPage/teamPage.hbs```
 7. Run the tests again ```./go test``` – everything should pass.
 
 ## Before you push
