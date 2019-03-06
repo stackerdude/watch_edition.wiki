@@ -14,7 +14,7 @@ The principles of Test Driven Development are straightforward:
 
 ### Write failing test
 
-Open `client/spec/pages/homePage/homePage.spec.js`
+Open `client/js/pages/homePage/homePage.spec.js`
 
 Add the following test above the test for `#rightButtonEvent`:
 ```javascript
@@ -39,7 +39,7 @@ Run the tests with `./go test:dev`. This will continually run the tests as you m
 This test should fail with an output similar to the following:
 ```bash
 
-FAIL  client/spec/pages/homePage/homePage.spec.js
+FAIL  client/js/pages/homePage/homePage.spec.js
   ● HomePage › #faceButtonEvent › goes to demo page
 
     expect(spy).toHaveBeenCalledWith(expected)
@@ -48,7 +48,7 @@ FAIL  client/spec/pages/homePage/homePage.spec.js
       ["demo"]
     But it was not called.
 
-      at Object.<anonymous> (client/spec/pages/homePage/homePage.spec.js:58:29)
+      at Object.<anonymous> (client/js/pages/homePage/homePage.spec.js:58:29)
           at new Promise (<anonymous>)
           at <anonymous>
       at process._tickCallback (internal/process/next_tick.js:160:7)
@@ -74,7 +74,7 @@ This gives the face button from the home page some logic and will make our test 
 
 We want our Demo page to contain the text "This is a demo", so we're going to start by writing a test for that.
 
-In the `client/spec/pages` folder, create a new folder `demoPage`. This is where all the files related to the demo page will exist. Create a new file called `demoPage.spec.js`.
+In the `client/js/pages` folder, create a new folder `demoPage`. This is where all the files related to the demo page will exist. Create a new file called `demoPage.spec.js`.
 
 Add the following test.
 ```javascript
@@ -99,7 +99,7 @@ Check your test runner. If it is not running, you can start it by executing `./g
 
 We expect our new test to fail along lines something like this:
 ```bash
- FAIL  client/spec/pages/demoPage/demoPage.spec.js
+ FAIL  client/js/pages/demoPage/demoPage.spec.js
   ● Test suite failed to run
 
     Cannot find module '../../src/js/pages/demoPage/demoPage' from 'demoPage.spec.js'
