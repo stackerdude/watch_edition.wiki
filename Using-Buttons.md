@@ -24,3 +24,43 @@ for example the leftButtonEvent() is overridden on the client/src/js/pages/conta
     this.navigate('/');
   }
 ```
+
+### Long Hold Button Event
+When you click on any of the buttons and hold it for longer than 750 milliseconds, you trigger the hold button events instead. 
+
+```javascript
+  rightButtonEventHold() {
+  }
+
+  leftButtonEventHold() {
+  }
+
+  topButtonEventHold() {
+  }
+
+  bottomButtonEventHold() {
+  }
+
+  faceButtonEventHold() {
+  }
+```
+
+### Double Click Event
+Two rapid clicks of the buttons trigger the double click event.
+
+```javascript
+  rightButtonEventDoubleClick() {
+  }
+
+  leftButtonEventDoubleClick() {
+  }
+
+  topButtonEventDoubleClick() {
+  }
+
+  bottomButtonEventDoubleClick() {
+  }
+
+  faceButtonEventDoubleClick() {
+  }
+```
